@@ -6,6 +6,7 @@ from textual.containers import Vertical
 from textual.widgets import Header, Footer, Static
 from textual.screen import Screen
 
+from ..clipboard import copy_to_clipboard
 from ..judge import JudgeResult
 
 _VERDICT_STYLE = {
@@ -47,9 +48,22 @@ def _build_detail_text(result: JudgeResult) -> str:
             lines.append(f"  Got:      {result.actual_preview}")
 
     elif result.verdict == "TLE":
+        if result.cases_total > 0:
+            lines.append(f"Passed {result.cases_passed}/{result.cases_total} test cases before timing out")
         lines.append(result.error)
 
-    elif result.verdict in ("RE", "CE"):
+    elif result.verdict == "RE":
+        if result.cases_total > 0:
+            lines.append(f"Passed {result.cases_passed}/{result.cases_total} test cases before crashing")
+        if result.failed_case is not None:
+            cat = f" ({result.category})" if result.category else ""
+            lines.append(f"\nCrashed on case {result.failed_case + 1}{cat}:")
+            if result.input_preview:
+                lines.append(f"  Input:    {result.input_preview}")
+        if result.error:
+            lines.append(result.error[:1000])
+
+    elif result.verdict == "CE":
         if result.error:
             lines.append(result.error[:1000])
 
@@ -59,10 +73,18 @@ def _build_detail_text(result: JudgeResult) -> str:
     return "\n".join(lines)
 
 
+def _build_copy_text(result: JudgeResult) -> str:
+    color, label = _VERDICT_STYLE.get(result.verdict, ("white", result.verdict))
+    _ = color
+    return f"{label}\n{_build_detail_text(result)}".strip()
+
+
 class TestResultScreen(Screen):
     BINDINGS = [
         Binding("escape", "go_back", "Back"),
         Binding("r", "retry", "Retry"),
+        Binding("ctrl+y", "copy", "Copy"),
+        Binding("ctrl+shift+c", "copy", "Copy", show=False),
     ]
 
     CSS = """
@@ -110,10 +132,20 @@ class TestResultScreen(Screen):
                 id="test-details",
             )
         yield Static(
-            " r: Retry  |  Esc: Back",
+            " ^Y: Copy  |  r: Retry  |  Esc: Back",
             id="test-bar",
         )
         yield Footer()
+
+    def action_copy(self) -> None:
+        if copy_to_clipboard(_build_copy_text(self.result)):
+            self.query_one("#test-bar", Static).update(
+                " ✓ Copied!  |  r: Retry  |  Esc: Back"
+            )
+        else:
+            self.query_one("#test-bar", Static).update(
+                " Copy failed  |  r: Retry  |  Esc: Back"
+            )
 
     def action_retry(self) -> None:
         self.dismiss("retry")

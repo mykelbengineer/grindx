@@ -50,6 +50,7 @@ class SolveScreen(Screen):
     #problem-desc { margin-bottom: 1; }
     #example-section { margin-bottom: 1; }
     #constraints-section { color: $text-muted; }
+    #performance-section { color: $text-muted; margin-bottom: 1; }
 
     #lang-indicator {
         height: 1;
@@ -121,6 +122,9 @@ class SolveScreen(Screen):
                 constraints = self.problem.get("constraints", "")
                 if constraints:
                     yield Static(f"Constraints: {constraints}", id="constraints-section")
+                performance_text = self._format_performance()
+                if performance_text:
+                    yield Static(performance_text, id="performance-section")
             with Vertical(id="code-pane"):
                 yield Static(f"  Language: {self.lang}", id="lang-indicator")
                 code = self._load_or_template()
@@ -150,6 +154,27 @@ class SolveScreen(Screen):
             lines.append(f"  Input:  {ex.get('input', 'N/A')}")
             lines.append(f"  Output: {ex.get('output', 'N/A')}")
         return "\n".join(lines)
+
+    def _format_performance(self) -> str:
+        perf = self.problem.get("performance", {})
+        if not perf:
+            return ""
+        parts = []
+        if perf.get("target_time"):
+            parts.append(f"time target {perf['target_time']}")
+        if perf.get("target_space"):
+            parts.append(f"space target {perf['target_space']}")
+        if perf.get("accepted_time"):
+            parts.append(f"accepted {', '.join(perf['accepted_time'])}")
+        if perf.get("rejected_time"):
+            parts.append(f"reject {', '.join(perf['rejected_time'])}")
+        if perf.get("enforcement"):
+            parts.append(f"enforcement {perf['enforcement']}")
+        if perf.get("stress_intent"):
+            parts.append(f"judge intent: {perf['stress_intent']}")
+        if not parts:
+            return ""
+        return "Performance: " + " | ".join(parts)
 
     def _load_or_template(self) -> str:
         saved = load_solution(self.problem["id"], self.lang)

@@ -1,0 +1,22 @@
+{
+  "id": "reverse-bits",
+  "name": "Reverse Bits",
+  "difficulty": "Easy",
+  "description": "Reverse bits of a given 32-bit unsigned integer. Return the integer formed by reversing all 32 bits.",
+  "examples": [
+    {
+      "input": "n = 43261596 (00000010100101000001111010011100)",
+      "output": "964176192 (00111001011110000010100101000000)"
+    },
+    {
+      "input": "n = 4294967293 (11111111111111111111111111111101)",
+      "output": "3221225471 (10111111111111111111111111111111)"
+    }
+  ],
+  "constraints": "The input is a 32-bit unsigned integer.",
+  "python_template": "# Reverse Bits\n\ndef reverseBits(n: int) -> int:\n    pass\n",
+  "go_template": "// Reverse Bits\n\npackage main\n\nfunc reverseBits(num uint32) uint32 {\n\n}\n",
+  "cpp_template": "// Reverse Bits\n\n#include <bits/stdc++.h>\nusing namespace std;\n\nuint32 reverseBits(uint32 num) {\n    return {};\n}\n",
+  "java_template": "// Reverse Bits\n\nclass Solution {\n    public uint32 reverseBits(uint32 num) {\n        return null;\n    }\n}\n",
+  "js_template": "// Reverse Bits\n\nfunction reverseBits(num) {\n\n}\n"
+}

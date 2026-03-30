@@ -29,10 +29,16 @@ Solve Screen:
   Ctrl+L              Cycle language (Python → Go → C++ → Java → JS)
   Ctrl+B              Toggle bookmark
   Ctrl+T              Pause / resume timer
-  Ctrl+R              Reset timer
+  Ctrl+R              Run tests
+  Ctrl+Shift+R        Reset timer
   Ctrl+Shift+C/V      Copy / paste (clipboard)
   Alt+↑/↓             Move line up / down
   Alt+Shift+↓         Duplicate line
+
+Result Screen:
+  Ctrl+Y              Copy verdict + error details
+  Ctrl+Shift+C        Copy verdict + error details
+  r                   Retry
 
 Browser Filters:
   a / e / m / h / b   All / Easy / Medium / Hard / Bookmarked
@@ -64,14 +70,20 @@ Data:
 
 Custom Sheets & Problems:
   Add custom sheets:   ~/.grindx/sheets/my-list.json
-  Add custom problems: ~/.grindx/problems/custom.json
+  Add legacy custom problems: ~/.grindx/problems/custom.json
+  Add new-style custom problems: ~/.grindx/problems/my-problem/problem.json
+  Optional local test cases: ~/.grindx/problems/my-problem/testcases.json
 
   Sheet format:
     {"Topic Name": ["my-problem", "another-problem"]}
 
-  Problem format:
+  Legacy problem format:
     [{"id": "my-problem", "name": "My Problem", "difficulty": "Medium",
-      "description": "...", "python_template": "def solve():\\n    pass\\n"}]
+      "description": "...", "performance": {"target_time": "O(n)", "enforcement": "best-effort-local"},
+      "python_template": "def solve():\\n    pass\\n"}]
+
+  New-style problem format:
+    ~/.grindx/problems/my-problem/problem.json
 
   Use grindx --list-problems to see all available problem IDs.
 """

@@ -87,6 +87,27 @@ def _build_prompt(problem: dict, code: str, lang: str) -> str:
     examples = ""
     for i, ex in enumerate(problem.get("examples", []), 1):
         examples += f"\nExample {i}:\n  Input: {ex.get('input', 'N/A')}\n  Output: {ex.get('output', 'N/A')}"
+    performance = problem.get("performance", {})
+    performance_lines = []
+    if performance.get("target_time"):
+        performance_lines.append(f"Target time complexity: {performance['target_time']}")
+    if performance.get("target_space"):
+        performance_lines.append(f"Target space complexity: {performance['target_space']}")
+    if performance.get("accepted_time"):
+        performance_lines.append(
+            f"Accepted time complexities: {', '.join(performance['accepted_time'])}"
+        )
+    if performance.get("rejected_time"):
+        performance_lines.append(
+            f"Rejected time complexities: {', '.join(performance['rejected_time'])}"
+        )
+    if performance.get("enforcement"):
+        performance_lines.append(f"Performance enforcement: {performance['enforcement']}")
+    if performance.get("stress_intent"):
+        performance_lines.append(f"Judge intent: {performance['stress_intent']}")
+    performance_text = ""
+    if performance_lines:
+        performance_text = "\n**Performance:** " + "\n".join(performance_lines)
 
     return f"""You are a rigorous DSA solution evaluator. This is a well-known competitive programming problem. Evaluate the solution strictly.
 
@@ -94,6 +115,7 @@ def _build_prompt(problem: dict, code: str, lang: str) -> str:
 **Difficulty:** {problem.get('difficulty', '?')}
 **Description:** {problem.get('description', 'N/A')}
 **Constraints:** {problem.get('constraints', 'N/A')}
+{performance_text}
 {examples}
 
 **Language:** {lang}

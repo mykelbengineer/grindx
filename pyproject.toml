@@ -39,13 +39,14 @@ include = ["grindx*"]
 
 [tool.setuptools.package-data]
 grindx = [
+    "catalog/topics.json",
+    "catalog/performance_exemptions.txt",
+    "catalog/judges/common/*/*",
+    "catalog/judges/common/*/*/*",
+    "catalog/sheets/*.json",
+    "catalog/problems/*/problem.json",
+    "catalog/problems/*/testcases.json",
+    "catalog/problems/*/judges/*",
     "sheets/*.json",
     "problems/*.json",
-    "testcases/*.json",
-    "judges/python/*.py",
-    "judges/cpp/*.h",
-    "judges/cpp/*.cpp",
-    "judges/java/*.java",
-    "judges/javascript/*.js",
-    "judges/go/*.go",
 ]

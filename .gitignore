@@ -12,3 +12,5 @@ build/
 scripts/
 PLAN-*.md
 CLAUDE.md
+docs/*
+tests/
